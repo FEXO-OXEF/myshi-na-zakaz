@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="Компьютерные мыши на заказ. Выберите модель и оставьте заявку.">
+  <title>Мыши на заказ — компьютерные мыши</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Мыши на заказ — главная"><span class="brand-icon">м</span><span>мыши <b>на заказ</b></span></a>
+    <nav><a href="#catalog">Каталог</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></nav>
+    <a class="header-cta" href="#order">Оставить заявку <span>↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> ТОЧНО ПОД ТВОЙ СТИЛЬ</div>
+        <h1>Твоя мышь.<br><span>Твои правила.</span></h1>
+        <p>Подберём компьютерную мышь, которая подходит именно тебе. Выбери модель — мы свяжемся и обсудим детали.</p>
+        <a class="button button-dark" href="#catalog">Выбрать мышь <span>↓</span></a>
+        <div class="hero-note"><span class="note-mark">✳</span> Просто. Удобно. Под заказ.</div>
+      </div>
+      <div class="hero-art" aria-label="Иллюстрация компьютерной мыши">
+        <div class="art-halo"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="mouse-hero"><div class="mouse-seam"></div><div class="mouse-wheel"></div><div class="mouse-glow"></div><div class="mouse-side"></div></div>
+        <span class="float-tag tag-one">эргономика <b>01</b></span><span class="float-tag tag-two">подсветка <b>02</b></span><span class="art-spark">✳</span>
+        <div class="art-caption">ДВИЖЕНИЕ<br>С ХАРАКТЕРОМ</div>
+      </div>
+      <div class="hero-bottom"><span>01 — 03</span><span>ЛИСТАЙ НИЖЕ</span><span>МОСКВА · РОССИЯ</span></div>
+    </section>
+
+    <section class="catalog section" id="catalog">
+      <div class="section-top"><div><div class="eyebrow">НАШ КАТАЛОГ</div><h2>Выбирай свою</h2></div><p>Три варианта — один правильный выбор.<br>Для работы, игр и всего между ними.</p></div>
+      <div class="product-grid">
+        <article class="product-card" data-product="Обычная мышь" tabindex="0">
+          <div class="product-image image-basic"><span class="product-number">01 / BASE</span><div class="mouse-shape"><i></i><b></b></div><span class="image-label">CLASSIC<br>EDITION</span></div>
+          <div class="product-info"><div><h3>Обычная мышь</h3><p>Лаконичный дизайн на каждый день</p></div><button class="choose-button" aria-label="Выбрать обычную мышь">↗</button></div>
+        </article>
+        <article class="product-card" data-product="Мышь с RGB подсветкой" tabindex="0">
+          <div class="product-image image-rgb"><span class="product-number">02 / GLOW</span><div class="mouse-shape"><i></i><b></b><em></em></div><span class="image-label">GLOW<br>EDITION</span></div>
+          <div class="product-info"><div><h3>Мышь с RGB</h3><p>Цветной акцент на твоём столе</p></div><button class="choose-button" aria-label="Выбрать мышь с RGB">↗</button></div>
+        </article>
+        <article class="product-card" data-product="Мышь с RGB и дополнительными кнопками" tabindex="0">
+          <div class="product-image image-pro"><span class="product-number">03 / PRO</span><div class="mouse-shape"><i></i><b></b><em></em><small></small></div><span class="image-label">CONTROL<br>EDITION</span></div>
+          <div class="product-info"><div><h3>RGB + кнопки</h3><p>Больше контроля в каждом движении</p></div><button class="choose-button" aria-label="Выбрать RGB мышь с дополнительными кнопками">↗</button></div>
+        </article>
+      </div>
+      <p class="catalog-foot"><span>↳</span> Не уверен, что выбрать? Оставь заявку — поможем определиться.</p>
+    </section>
+
+    <section class="order-section" id="order">
+      <div class="order-inner"><div class="order-copy"><div class="eyebrow light">ТВОЙ СЛЕДУЮЩИЙ ШАГ</div><h2>Оставь заявку.<br><span>Мы на связи.</span></h2><p>Расскажи, как с тобой связаться, и выбери модель. Мы ответим и поможем с заказом.</p><div class="order-points"><span><b>01</b> Выбираешь мышь</span><span><b>02</b> Оставляешь контакты</span><span><b>03</b> Мы связываемся</span></div></div>
+        <form class="order-form" id="order-form">
+          <label>ТВОЁ ИМЯ<input name="name" type="text" placeholder="Как к тебе обращаться" autocomplete="name" minlength="2" maxlength="80" required></label>
+          <label>НОМЕР ТЕЛЕФОНА<input name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" maxlength="25" required></label>
+          <label>ТЕЛЕГРАМ<input name="telegram" type="text" placeholder="@username" maxlength="33" pattern="@[A-Za-z0-9_]{5,32}" required><small>Укажи имя пользователя, начиная с @</small></label>
+          <label>КАКАЯ МЫШЬ НУЖНА<select name="product" required><option value="" disabled selected>Выбери вариант</option><option>Обычная мышь</option><option>Мышь с RGB подсветкой</option><option>Мышь с RGB подсветкой и дополнительными кнопками</option></select></label>
+          <div class="form-bottom"><button class="button button-lime" type="submit">Отправить заявку <span>↗</span></button><span>Нажимая кнопку,<br>ты соглашаешься на связь.</span></div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <input class="honeypot" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </form>
+      </div>
+    </section>
+
+    <section class="about section" id="about"><div class="about-mark">м<span>нз</span></div><div><div class="eyebrow">МЫШИ НА ЗАКАЗ</div><h2>Небольшой выбор.<br>Большое внимание.</h2><p>Помогаем подобрать мышь для повседневных задач, игр и комфортной работы. Оставь заявку — мы уточним детали и расскажем о наличии.</p></div><div class="about-side"><span class="side-star">✳</span><span>СОБРАНО<br>ДЛЯ ТЕБЯ</span></div></section>
+  </main>
+  <footer id="contacts"><a class="brand footer-brand" href="#top"><span class="brand-icon">м</span><span>мыши <b>на заказ</b></span></a><div class="footer-contact"><span>МЫ В МОСКВЕ</span><p>г. Москва, ул. Садовая-Спасская, д. 19, стр. 1</p></div><div class="footer-contact"><span>ЕСТЬ ВОПРОС?</span><a href="#order">Напиши нам через форму ↗</a></div><div class="copyright">© 2026 Мыши на заказ</div></footer>
+</body>
+</html>
+
