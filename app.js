@@ -23,7 +23,7 @@
     submit.querySelector('span').textContent = '…';
     const data = Object.fromEntries(new FormData(form).entries());
     try {
-      const response = await fetch(window.ORDER_API_URL || '/api/orders', {
+      const response = await fetch(window.ORDER_API_URL || 'https://wxxvdaozpxjppkrpupaa.supabase.co/functions/v1/orders', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
       });
       const result = await response.json();
