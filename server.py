@@ -1,7 +1,7 @@
 """Локальный сервер сайта и обработчик заявок для разработки."""
-import json
 import os
 import re
+import unicodedata
 from pathlib import Path
 
 import requests
@@ -12,10 +12,21 @@ ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / ".env")
 app = Flask(__name__, static_folder=None)
 PRODUCTS = {
-    "Обычная мышь",
-    "Мышь с RGB подсветкой",
-    "Мышь с RGB подсветкой и дополнительными кнопками",
+    "Обычная мышь": 100,
+    "Мышь с RGB подсветкой": 200,
+    "Мышь с RGB подсветкой и дополнительными кнопками": 300,
 }
+BAD_NAME_ROOTS = (
+    "хуй", "хуя", "хуе", "хуи", "пизд", "бляд", "бля", "еб", "ёб",
+    "сука", "мудак", "мудила", "гандон", "шлюх", "пидор", "пидар",
+    "долбоеб", "долбоёб", "залуп", "fuck", "shit", "bitch", "asshole", "cunt",
+)
+
+
+def contains_profanity(value):
+    normalized = unicodedata.normalize("NFKC", value).lower().replace("ё", "е")
+    words = re.findall(r"[a-zа-я0-9]+", normalized)
+    return any(word.startswith(root.replace("ё", "е")) for word in words for root in BAD_NAME_ROOTS)
 
 
 @app.get("/")
@@ -39,8 +50,12 @@ def submit_order():
     phone = str(data.get("phone", "")).strip()
     telegram = str(data.get("telegram", "")).strip()
     product = str(data.get("product", "")).strip()
-    if not 2 <= len(name) <= 80 or not 7 <= len(re.sub(r"\D", "", phone)) <= 15:
-        return jsonify({"error": "Проверь имя и номер телефона."}), 400
+    if not 2 <= len(name) <= 80:
+        return jsonify({"error": "Проверь имя."}), 400
+    if contains_profanity(name):
+        return jsonify({"error": "Имя не должно содержать ненормативную лексику."}), 400
+    if not re.fullmatch(r"\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}", phone):
+        return jsonify({"error": "Укажи российский номер в формате +7 (999) 123-45-67."}), 400
     if not re.fullmatch(r"@[A-Za-z0-9_]{5,32}", telegram):
         return jsonify({"error": "Укажи Telegram в формате @username."}), 400
     if product not in PRODUCTS:
@@ -52,7 +67,7 @@ def submit_order():
         return jsonify({"error": "Telegram ещё не настроен: добавьте токен и chat ID в .env."}), 503
     message = (
         "🖱 Новая заявка — Мыши на заказ\n\n"
-        f"Товар: {product}\nИмя: {name}\nТелефон: {phone}\nTelegram: {telegram}"
+        f"Товар: {product} — {PRODUCTS[product]} ₽\nИмя: {name}\nТелефон: {phone}\nTelegram: {telegram}"
     )
     try:
         response = requests.post(
