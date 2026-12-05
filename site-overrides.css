@@ -1,0 +1,12 @@
+.product-image{position:relative;isolation:isolate}
+.product-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.product-number,.image-label{z-index:1}
+.product-number{padding:6px 8px;background:#f8f8f2d9}
+.image-label{padding:6px 8px;background:#f8f8f2d9}
+.product-price{display:block;margin-top:9px;font:800 17px/1 Manrope,sans-serif;letter-spacing:-.4px;color:#30362c}
+.product-info{align-items:flex-start}
+.product-info .choose-button{align-self:center;flex:none}
+.order-form input:invalid:not(:placeholder-shown){border-bottom-color:#cf7d6e}
+.order-form input:focus:invalid{border-bottom-color:#d4fc55}
+@media(max-width:800px){.product-price{font-size:16px}}
+
