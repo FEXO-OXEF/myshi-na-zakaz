@@ -6,11 +6,23 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-const products = new Set([
-  "Обычная мышь",
-  "Мышь с RGB подсветкой",
-  "Мышь с RGB подсветкой и дополнительными кнопками",
+const products = new Map<string, number>([
+  ["Обычная мышь", 100],
+  ["Мышь с RGB подсветкой", 200],
+  ["Мышь с RGB подсветкой и дополнительными кнопками", 300],
 ]);
+
+const badNameRoots = [
+  "хуй", "хуя", "хуе", "хуи", "пизд", "бляд", "бля", "еб", "ёб",
+  "сука", "мудак", "мудила", "гандон", "шлюх", "пидор", "пидар",
+  "долбоеб", "долбоёб", "залуп", "fuck", "shit", "bitch", "asshole", "cunt",
+];
+
+function containsProfanity(value: string) {
+  const normalized = value.normalize("NFKC").toLowerCase().replaceAll("ё", "е");
+  const words = normalized.match(/[a-zа-я0-9]+/g) ?? [];
+  return words.some((word) => badNameRoots.some((root) => word.startsWith(root.replaceAll("ё", "е"))));
+}
 
 function reply(body: Record<string, unknown>, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -35,14 +47,16 @@ Deno.serve(async (req: Request) => {
   const phone = typeof data.phone === "string" ? data.phone.trim() : "";
   const telegram = typeof data.telegram === "string" ? data.telegram.trim() : "";
   const product = typeof data.product === "string" ? data.product.trim() : "";
-  const digits = phone.replace(/\D/g, "");
-  if (name.length < 2 || name.length > 80 || digits.length < 7 || digits.length > 15) {
-    return reply({ error: "Проверь имя и номер телефона." }, 400);
+  if (name.length < 2 || name.length > 80) return reply({ error: "Проверь имя." }, 400);
+  if (containsProfanity(name)) return reply({ error: "Имя не должно содержать ненормативную лексику." }, 400);
+  if (!/^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/.test(phone)) {
+    return reply({ error: "Укажи российский номер в формате +7 (999) 123-45-67." }, 400);
   }
   if (!/^@[A-Za-z0-9_]{5,32}$/.test(telegram)) {
     return reply({ error: "Укажи Telegram в формате @username." }, 400);
   }
-  if (!products.has(product)) return reply({ error: "Выбери товар из каталога." }, 400);
+  const price = products.get(product);
+  if (price === undefined) return reply({ error: "Выбери товар из каталога." }, 400);
 
   const token = Deno.env.get("TELEGRAM_BOT_TOKEN");
   const chatId = Deno.env.get("TELEGRAM_CHAT_ID");
@@ -53,7 +67,7 @@ Deno.serve(async (req: Request) => {
   const text = [
     "🖱 Новая заявка — Мыши на заказ",
     "",
-    `Товар: ${product}`,
+    `Товар: ${product} — ${price} ₽`,
     `Имя: ${name}`,
     `Телефон: ${phone}`,
     `Telegram: ${telegram}`,
